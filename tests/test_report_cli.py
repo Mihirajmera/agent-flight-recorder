@@ -36,6 +36,18 @@ def test_clean_session_only_notes_missing_signature_and_anchor(session):
     assert set(f) == {'AFR-01'} and any('not signed' in m for m in f['AFR-01'])
 
 
+def test_session_without_session_end_is_flagged(session, tmp_path):
+    log = approved_session(session)
+    assert any('no session-end' in m for m in findings(log)['AFR-01'])
+    session.end(0)
+    assert not any('no session-end' in m for m in findings(log)['AFR-01'])
+    # The truncated sample from the blog post: chain and signatures still verify, but the end is gone.
+    cut = tmp_path / 'cut.jsonl'
+    cut.write_text(''.join((REPO / 'sample-output' / 'flight.jsonl').read_text(encoding='utf-8')
+                           .splitlines(keepends=True)[:10]), encoding='utf-8')
+    assert any('1 session(s) have no session-end' in m for m in findings(cut)['AFR-01'])
+
+
 def test_forged_approval_reference_is_caught(session):
     log = approved_session(session)
 

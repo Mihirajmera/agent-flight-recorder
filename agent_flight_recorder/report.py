@@ -56,6 +56,13 @@ def assess(entries: list[dict], verification: dict) -> dict[str, list[Finding]]:
         out['AFR-01'].append(Finding('AFR-01', 'low', 'No anchor was given, so removal of the most recent entries '
                                      'can\'t be ruled out. Store the head from `afr verify` outside this system.'))
 
+    # Count, not pairing: several proxies can share one chain, so sessions interleave.
+    unended = sum(e.get('type') == 'session-start' for e in good) - sum(e.get('type') == 'session-end' for e in good)
+    if unended > 0:
+        out['AFR-01'].append(Finding('AFR-01', 'medium', f'{unended} session(s) have no session-end entry. Either the '
+                                     'session is still running, the proxy was killed, or the end of the log was '
+                                     'removed. Pass an anchor to tell these apart.'))
+
     # Policy in force for each entry: the most recent session-start before it.
     session_rules, current = {}, {}
     for e in good:

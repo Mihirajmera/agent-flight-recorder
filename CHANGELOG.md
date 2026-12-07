@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 (2026-12-07)
+
+- `afr report`: AFR-01 now reports sessions that have a `session-start` but no `session-end` (medium). A log cut off at the end still verifies, because nothing in it was forged; this finding makes the missing end visible even without an anchor. A session that is still running, or a proxy that was killed, shows the same finding, so an anchor remains the way to tell them apart.
+- The sample log is regenerated, so its head hash changed (the recorder version is in the first entry).
+
 ## 0.2.0 (2026-11-11)
 
 - First release on PyPI, as `multiagent-flight-recorder`: `agent-flight-recorder` and `mcp-flight-recorder` were already taken. The repository, the `agent_flight_recorder` import and the `afr` / `agent-flight-recorder` commands keep their names.

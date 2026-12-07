@@ -228,7 +228,7 @@ afr report --log .afr/release-bot.jsonl --pubkey afr-signing.pub --anchor 15:711
 
 | Check | Control | What fails it |
 |---|---|---|
-| AFR-01 | The flight log is complete and unaltered | an edited, removed or reordered entry; a bad signature; the anchored entry missing; no signing key at all |
+| AFR-01 | The flight log is complete and unaltered | an edited, removed or reordered entry; a bad signature; the anchored entry missing; a session with no `session-end`; no signing key at all |
 | AFR-02 | Every tool call is attributed to an agent and the person it acts for | a call with no agent or no `on_behalf_of` |
 | AFR-03 | Calls that need approval ran only with a valid, single-use human approval | a call claiming a missing, later or rejected approval; an approval for different arguments; one used twice or after it expired |
 | AFR-04 | Nobody approved an agent acting on their own behalf | the approver is the person the agent was acting for |

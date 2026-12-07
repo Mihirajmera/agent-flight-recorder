@@ -1,7 +1,7 @@
 {
   "8db5abff-1": {
     "agent": "release-bot",
-    "approval_entry": "11:30f5902e0b32132334fd08a554c10d14de8be74e56616a8354b80bf4c01280a3",
+    "approval_entry": "11:e7f17eb7ec68bb7c3357eedb7d5560db08ea493050b305ebd90464970fb56660",
     "approver": "dana@example.com",
     "arguments": {
       "branch": "feature/41",
@@ -20,7 +20,7 @@
   },
   "cc3118f9-1": {
     "agent": "release-bot",
-    "approval_entry": "6:2fd6ca31ae321a1d8f8f986666fec7788fd9ae1d2e354ee69098304df231d4aa",
+    "approval_entry": "6:f8584a99b96d340df333281d25b5904c4a93a4b04469aca37f860d52b105feaf",
     "approver": "priya@example.com",
     "arguments": {
       "owner": "acme",

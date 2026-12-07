@@ -2,8 +2,8 @@
   "hash_scope": "sha256 of canonical JSON of {log, summary, results}",
   "log": {
     "entries": 16,
-    "head": "15:fb82444db4f0a284cd14130d10d5da54ae11d99f76a3224dac23033873624779",
-    "log_sha256": "aa2264262129fb63362e8119cfef2584e2a2a6823812664cc41dcad34d60a3eb",
+    "head": "15:06feb4e37c20aaf3cb8392507e440bd26f424c07ec0607fb17a6659f22b1577e",
+    "log_sha256": "487e3c6cb7741fe6bb75140e3b22c2be547bbdc2a4ceed1b6c8f7d99aeab93e2",
     "path": "flight.jsonl"
   },
   "results": [
@@ -71,7 +71,7 @@
       "title": "Every forwarded call has a recorded outcome"
     }
   ],
-  "sha256": "12844aa9b7e144762de74778e72a7263eee1bd8eeb2930ef76784566ba9a346c",
+  "sha256": "0b501062ed0f18e21ef89951b773498fefdeec8e6ac8046acd14b34bb6cd5d43",
   "summary": {
     "agents": [
       "release-bot"
@@ -115,9 +115,9 @@
     "bad_signatures": 0,
     "chain_intact": true,
     "entries": 16,
-    "head": "15:fb82444db4f0a284cd14130d10d5da54ae11d99f76a3224dac23033873624779",
+    "head": "15:06feb4e37c20aaf3cb8392507e440bd26f424c07ec0607fb17a6659f22b1577e",
     "log": "flight.jsonl",
-    "log_sha256": "aa2264262129fb63362e8119cfef2584e2a2a6823812664cc41dcad34d60a3eb",
+    "log_sha256": "487e3c6cb7741fe6bb75140e3b22c2be547bbdc2a4ceed1b6c8f7d99aeab93e2",
     "ok": true,
     "problems": [],
     "signatures_checked": true,
