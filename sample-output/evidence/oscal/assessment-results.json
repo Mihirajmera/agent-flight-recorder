@@ -1,10 +1,10 @@
 {
   "assessment-results": {
-    "uuid": "ace8951c-bed3-597e-b2bd-28d4cd52f667",
+    "uuid": "28003c8b-5d3c-5320-820e-350b74d753a8",
     "metadata": {
       "title": "AI agent activity review (flight log)",
       "last-modified": "2026-10-12T00:00:00.000Z",
-      "version": "15:fb82444db4f0a284cd14130d10d5da54ae11d99f76a3224dac23033873624779",
+      "version": "15:06feb4e37c20aaf3cb8392507e440bd26f424c07ec0607fb17a6659f22b1577e",
       "oscal-version": "1.1.2"
     },
     "import-ap": {
@@ -57,7 +57,7 @@
         },
         "observations": [
           {
-            "uuid": "d96f06cd-572a-5f36-ad8b-72f2a49453a3",
+            "uuid": "c109ac2f-112d-5ad1-a69d-35b8bbb68d13",
             "title": "Flight log re-performance",
             "methods": [
               "EXAMINE",
@@ -74,7 +74,7 @@
                 "props": [
                   {
                     "name": "sha256",
-                    "value": "12844aa9b7e144762de74778e72a7263eee1bd8eeb2930ef76784566ba9a346c"
+                    "value": "0b501062ed0f18e21ef89951b773498fefdeec8e6ac8046acd14b34bb6cd5d43"
                   }
                 ]
               }
@@ -96,7 +96,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "d96f06cd-572a-5f36-ad8b-72f2a49453a3"
+                "observation-uuid": "c109ac2f-112d-5ad1-a69d-35b8bbb68d13"
               }
             ]
           },
@@ -113,7 +113,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "d96f06cd-572a-5f36-ad8b-72f2a49453a3"
+                "observation-uuid": "c109ac2f-112d-5ad1-a69d-35b8bbb68d13"
               }
             ]
           },
@@ -130,7 +130,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "d96f06cd-572a-5f36-ad8b-72f2a49453a3"
+                "observation-uuid": "c109ac2f-112d-5ad1-a69d-35b8bbb68d13"
               }
             ]
           },
@@ -147,7 +147,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "d96f06cd-572a-5f36-ad8b-72f2a49453a3"
+                "observation-uuid": "c109ac2f-112d-5ad1-a69d-35b8bbb68d13"
               }
             ]
           },
@@ -164,7 +164,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "d96f06cd-572a-5f36-ad8b-72f2a49453a3"
+                "observation-uuid": "c109ac2f-112d-5ad1-a69d-35b8bbb68d13"
               }
             ]
           },
@@ -181,7 +181,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "d96f06cd-572a-5f36-ad8b-72f2a49453a3"
+                "observation-uuid": "c109ac2f-112d-5ad1-a69d-35b8bbb68d13"
               }
             ]
           },
@@ -198,7 +198,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "d96f06cd-572a-5f36-ad8b-72f2a49453a3"
+                "observation-uuid": "c109ac2f-112d-5ad1-a69d-35b8bbb68d13"
               }
             ]
           },
@@ -215,7 +215,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "d96f06cd-572a-5f36-ad8b-72f2a49453a3"
+                "observation-uuid": "c109ac2f-112d-5ad1-a69d-35b8bbb68d13"
               }
             ]
           },
@@ -232,7 +232,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "d96f06cd-572a-5f36-ad8b-72f2a49453a3"
+                "observation-uuid": "c109ac2f-112d-5ad1-a69d-35b8bbb68d13"
               }
             ]
           },
@@ -249,7 +249,7 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "d96f06cd-572a-5f36-ad8b-72f2a49453a3"
+                "observation-uuid": "c109ac2f-112d-5ad1-a69d-35b8bbb68d13"
               }
             ]
           }
