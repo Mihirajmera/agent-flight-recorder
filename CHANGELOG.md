@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0 (2026-12-08)
+
+OSCAL output that a GRC tool can follow, not just parse:
+
+- `oscal/assessment-plan.json` is written next to the results, and `import-ap` points to it instead of `#`. No system security plan exists for a log review, so `import-ssp` points to a scope note in the plan's back matter that says so.
+- Each agent named in the log is a component in `local-definitions`, and the observation lists them as its subjects. Before, the observation had no subject.
+- Reviewed controls link to the NIST SP 800-53 Rev. 5 OSCAL catalog. Findings target the control's assessment objective (`au-9_obj`) instead of the control ID.
+- A test checks that every reference in both files resolves.
+- The sample log is regenerated, so its head hash changed again (the recorder version is in the first entry).
+
 ## 0.2.1 (2026-12-07)
 
 - `afr report`: AFR-01 now reports sessions that have a `session-start` but no `session-end` (medium). A log cut off at the end still verifies, because nothing in it was forged; this finding makes the missing end visible even without an anchor. A session that is still running, or a proxy that was killed, shows the same finding, so an anchor remains the way to tell them apart.

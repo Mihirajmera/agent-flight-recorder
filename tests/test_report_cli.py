@@ -191,3 +191,22 @@ def test_malformed_policy_raises_policy_error(tmp_path):
         (tmp_path / 'p.yaml').write_bytes(body)
         with pytest.raises(PolicyError):
             load(tmp_path / 'p.yaml')
+
+
+def test_oscal_references_resolve(tmp_path):
+    """Schema-valid isn't enough: an importer must be able to follow every reference."""
+    import re
+    main(['report', '--log', str(REPO / 'sample-output' / 'flight.jsonl'), '--out', str(tmp_path / 'ev')])
+    folder = tmp_path / 'ev' / 'oscal'
+    ar = json.loads((folder / 'assessment-results.json').read_text(encoding='utf-8'))['assessment-results']
+    ap = json.loads((folder / ar['import-ap']['href']).read_text(encoding='utf-8'))['assessment-plan']
+    for doc in (ar, ap):
+        resources = {r['uuid'] for r in doc['back-matter']['resources']}
+        assert all(h in resources for h in re.findall(r'"href": "#([^"]*)"', json.dumps(doc)))
+    result = ar['results'][0]
+    components = {c['uuid']: c['title'] for c in result['local-definitions']['components']}
+    assert list(components.values()) == ['release-bot']
+    assert components.keys() == {c['uuid'] for c in ap['local-definitions']['components']}
+    assert {s['subject-uuid'] for o in result['observations'] for s in o['subjects']} == components.keys()
+    controls = {c['control-id'] for c in result['reviewed-controls']['control-selections'][0]['include-controls']}
+    assert all(f['target']['target-id'].removesuffix('_obj') in controls for f in result['findings'])

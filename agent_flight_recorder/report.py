@@ -288,40 +288,77 @@ def _oscal(verification, results, summary, path: Path, evidence_hash: str) -> Pa
     for cid in sorted(CONTROLS):
         for ctl in CONTROLS[cid]['nist_800_53']:
             by_control[ctl].append(cid)
+    # The agents named in the log are what was assessed; an empty log still needs one subject.
+    components = [{'uuid': _uid('agent', a), 'type': 'software', 'title': a, 'status': {'state': 'operational'},
+                   'description': f'AI agent {a}, as named in the flight log.'}
+                  for a in summary['agents'] or ['unidentified agent']]
     findings = [{
         'uuid': _uid(stamp, 'finding', ctl),
         'title': f'{ctl}: {", ".join(cids)}',
         'description': '; '.join(CONTROLS[c]['title'] for c in cids),
-        'target': {'type': 'objective-id', 'target-id': _oscal_id(ctl),
+        'target': {'type': 'objective-id', 'target-id': _oscal_id(ctl) + '_obj',   # the control's assessment objective
                    'status': {'state': 'not-satisfied' if any(status(results[c]) == 'FAIL' for c in cids)
                               else 'satisfied'}},
         'related-observations': [{'observation-uuid': obs}],
     } for ctl, cids in sorted(by_control.items())]
-    doc = {'assessment-results': {
-        'uuid': _uid(stamp, 'assessment-results', verification['log_sha256']),
-        'metadata': {'title': 'AI agent activity review (flight log)', 'last-modified': stamp,
-                     'version': verification['head'] or 'empty', 'oscal-version': '1.1.2'},
-        'import-ap': {'href': '#'},
-        'results': [{
-            'uuid': _uid(stamp, 'result'),
-            'title': 'Re-performance of an agent flight log',
-            'description': f'{summary["calls"]} tool calls, {summary["approvals"]} approvals, '
-                           f'{verification["entries"]} log entries.',
-            'start': summary['first'] or stamp, 'end': stamp,
-            'reviewed-controls': {'control-selections': [
-                {'include-controls': [{'control-id': _oscal_id(c)} for c in sorted(by_control)]}]},
-            'observations': [{
-                'uuid': obs, 'title': 'Flight log re-performance', 'methods': ['EXAMINE', 'TEST'],
-                'description': 'Hash chain, signatures, approvals and policy enforcement re-checked from the log.',
-                'types': ['finding' if any(results.values()) else 'control-objective'],
-                'relevant-evidence': [{'href': '../evidence.json', 'description': 'Hashed evidence summary',
-                                       'props': [{'name': 'sha256', 'value': evidence_hash}]}],
-                'collected': stamp}],
-            'findings': findings,
-        }],
-    }}
-    path.write_text(json.dumps(doc, indent=2) + '\n', encoding='utf-8', newline='\n')
+    write_plan_and_results(
+        path, lambda *p: _uid(stamp, *p), {'last-modified': stamp, 'version': verification['head'] or 'empty'},
+        'AI agent activity review (flight log)', components, [_oscal_id(c) for c in sorted(by_control)],
+        'NIST SP 800-53 Rev. 5 catalog (OSCAL)', NIST_CATALOG,
+        'No system security plan was provided. The system in scope is the AI agents in local-definitions, '
+        'as recorded in one flight log.',
+        {'uuid': _uid(stamp, 'result'),
+         'title': 'Re-performance of an agent flight log',
+         'description': f'{summary["calls"]} tool calls, {summary["approvals"]} approvals, '
+                        f'{verification["entries"]} log entries.',
+         'start': summary['first'] or stamp, 'end': stamp,
+         'observations': [{
+             'uuid': obs, 'title': 'Flight log re-performance', 'methods': ['EXAMINE', 'TEST'],
+             'description': 'Hash chain, signatures, approvals and policy enforcement re-checked from the log.',
+             'types': ['finding' if any(results.values()) else 'control-objective'],
+             'subjects': [{'subject-uuid': c['uuid'], 'type': 'component', 'title': c['title']} for c in components],
+             'relevant-evidence': [{'href': '../evidence.json', 'description': 'Hashed evidence summary',
+                                    'props': [{'name': 'sha256', 'value': evidence_hash}]}],
+             'collected': stamp}],
+         'findings': findings})
     return path
+
+
+NIST_CATALOG = ('https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/'
+                'NIST_SP-800-53_rev5_catalog.json')
+
+
+def write_plan_and_results(path: Path, uid, meta: dict, title: str, components: list, control_ids: list,
+                           catalog_title: str, catalog_href: str, scope: str, result: dict) -> None:
+    """Write the results and an assessment plan next to them, so every reference resolves: import-ap
+    opens the plan, each observation subject is a component defined in both files, and the reviewed
+    controls link to the catalog their IDs come from."""
+    meta = {**meta, 'oscal-version': '1.1.2'}
+    catalog = {'uuid': uid('catalog'), 'title': catalog_title,
+               'rlinks': [{'href': catalog_href, 'media-type': 'application/json'}]}
+    scope_res = {'uuid': uid('scope'), 'title': 'Assessment scope', 'description': scope}
+    reviewed = {'links': [{'href': '#' + catalog['uuid'], 'rel': 'reference'}],
+                'control-selections': [{'include-controls': [{'control-id': c} for c in control_ids]}]}
+    plan = {'assessment-plan': {
+        'uuid': uid('assessment-plan'),
+        'metadata': {'title': title + ': plan', **meta},
+        'import-ssp': {'href': '#' + scope_res['uuid']},     # no SSP exists; the scope resource says so
+        'local-definitions': {'components': components},
+        'reviewed-controls': reviewed,
+        'assessment-subjects': [{'type': 'component', 'include-subjects': [
+            {'subject-uuid': c['uuid'], 'type': 'component'} for c in components]}],
+        'back-matter': {'resources': [catalog, scope_res]},
+    }}
+    doc = {'assessment-results': {
+        'uuid': uid('assessment-results'),
+        'metadata': {'title': title, **meta},
+        'import-ap': {'href': 'assessment-plan.json'},
+        'results': [{**result, 'local-definitions': {'components': components}, 'reviewed-controls': reviewed}],
+        'back-matter': {'resources': [catalog]},
+    }}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    for target, d in ((path.parent / 'assessment-plan.json', plan), (path, doc)):
+        target.write_text(json.dumps(d, indent=2) + '\n', encoding='utf-8', newline='\n')
 
 
 __all__ = ['assess', 'write_all', 'summarize', 'status', 'canonical']

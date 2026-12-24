@@ -9,8 +9,8 @@
 - **Entries:** 16, chain intact
 - **Signatures:** 16 signed entries; all verified
 - **Anchor:** none given
-- **Log file sha256:** `487e3c6cb7741fe6bb75140e3b22c2be547bbdc2a4ceed1b6c8f7d99aeab93e2`
-- **Head (store this elsewhere to detect truncation):** `15:06feb4e37c20aaf3cb8392507e440bd26f424c07ec0607fb17a6659f22b1577e`
+- **Log file sha256:** `b20469db0b78abc601216c8bba7e4a935595b9d0feba656fd7c972a5aac074db`
+- **Head (store this elsewhere to detect truncation):** `15:ee3cd7ecce42d56180a6a4f82a607fd0ae2150bdea9581bd830d66b912ff2805`
 
 ## Decisions
 
@@ -48,7 +48,7 @@
 | 6 | 2026-10-12T00:00:00.000Z | merge_pull_request | dana@example.com | priya@example.com | approved | 2026-10-12T01:00:00.000Z |
 | 11 | 2026-10-12T00:00:00.000Z | delete_branch | dana@example.com | dana@example.com | approved | 2026-10-12T01:00:00.000Z |
 
-Evidence: `evidence.json` (sha256 `0b501062ed0f18e2…`). Every call, with its hashes, is in `calls.csv`.
+Evidence: `evidence.json` (sha256 `9123c9d17568b0e7…`). Every call, with its hashes, is in `calls.csv`.
 
 ## Sign-off
 

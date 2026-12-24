@@ -1,0 +1,101 @@
+{
+  "assessment-plan": {
+    "uuid": "fd88d981-bdd0-5e1a-b8b3-34030c29d9a5",
+    "metadata": {
+      "title": "AI agent activity review (flight log): plan",
+      "last-modified": "2026-10-12T00:00:00.000Z",
+      "version": "15:ee3cd7ecce42d56180a6a4f82a607fd0ae2150bdea9581bd830d66b912ff2805",
+      "oscal-version": "1.1.2"
+    },
+    "import-ssp": {
+      "href": "#ffa1a6c5-41d7-5278-b393-f3dc217c5d5f"
+    },
+    "local-definitions": {
+      "components": [
+        {
+          "uuid": "405a7522-0839-569b-bda3-c47649bb9d8c",
+          "type": "software",
+          "title": "release-bot",
+          "status": {
+            "state": "operational"
+          },
+          "description": "AI agent release-bot, as named in the flight log."
+        }
+      ]
+    },
+    "reviewed-controls": {
+      "links": [
+        {
+          "href": "#2c0d2e0c-b5b4-517d-9782-066b0cd6b793",
+          "rel": "reference"
+        }
+      ],
+      "control-selections": [
+        {
+          "include-controls": [
+            {
+              "control-id": "ac-3"
+            },
+            {
+              "control-id": "ac-5"
+            },
+            {
+              "control-id": "ac-6"
+            },
+            {
+              "control-id": "au-10"
+            },
+            {
+              "control-id": "au-12"
+            },
+            {
+              "control-id": "au-3"
+            },
+            {
+              "control-id": "au-9"
+            },
+            {
+              "control-id": "au-9.3"
+            },
+            {
+              "control-id": "cm-3"
+            },
+            {
+              "control-id": "si-7"
+            }
+          ]
+        }
+      ]
+    },
+    "assessment-subjects": [
+      {
+        "type": "component",
+        "include-subjects": [
+          {
+            "subject-uuid": "405a7522-0839-569b-bda3-c47649bb9d8c",
+            "type": "component"
+          }
+        ]
+      }
+    ],
+    "back-matter": {
+      "resources": [
+        {
+          "uuid": "2c0d2e0c-b5b4-517d-9782-066b0cd6b793",
+          "title": "NIST SP 800-53 Rev. 5 catalog (OSCAL)",
+          "rlinks": [
+            {
+              "href": "https://raw.githubusercontent.com/usnistgov/oscal-content/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+              "media-type": "application/json"
+            }
+          ]
+        },
+        {
+          "uuid": "ffa1a6c5-41d7-5278-b393-f3dc217c5d5f",
+          "title": "Assessment scope",
+          "description": "No system security plan was provided. The system in scope is the AI agents in local-definitions, as recorded in one flight log."
+        }
+      ]
+    }
+  }
+}
